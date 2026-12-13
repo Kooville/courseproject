@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>My Tasks</h2>
+
+<p>
+    <a href="{% url 'add_task' %}">Add new task</a>
+</p>
+
+{% if tasks %}
+
+    {% for task in tasks %}
+
+        <div>
+            <hr>
+
+            <h3>
+                {% if task.completed %}
+                    <del>{{ task.title }}</del>
+                {% else %}
+                    {{ task.title }}
+                {% endif %}
+            </h3>
+
+            <p>{{ task.description }}</p>
+
+            {% if task.due_date %}
+                <p>Due date: {{ task.due_date }}</p>
+            {% endif %}
+
+            <form method="post" action="{% url 'complete_task' task.id %}">
+                {% csrf_token %}
+
+                <button type="submit">
+                    {% if task.completed %}
+                        Mark as incomplete
+                    {% else %}
+                        Mark as complete
+                    {% endif %}
+                </button>
+            </form>
+
+            <form method="post" action="{% url 'delete_task' task.id %}">
+                {% csrf_token %}
+                <button type="submit">Delete</button>
+            </form>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>You don't have any tasks yet.</p>
+
+{% endif %}
+
+{% endblock %}

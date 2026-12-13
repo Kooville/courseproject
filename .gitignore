@@ -1,0 +1,7 @@
+__pycache__
+*.sqlite3
+*.tmp
+.vscode
+.env
+.venv
+*.log
